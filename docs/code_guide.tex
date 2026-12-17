@@ -69,12 +69,12 @@ python src/benchmark_3dident.py --root <3dident/test> --encoder dino_s
 \end{lstlisting}
 Data are not included: Shapes3D and PickCube arrays go in \f{--cache}; 3DIdent is read from \f{--root}.
 
-\section*{Status of each part (checked on a CPU machine)}
+\section*{What has been run (on a CPU machine)}
 \begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
 \item Run end to end at small settings with the expected pattern: the $2\times2$, the K sweep, the speed test, the lag-band read-out, counted widths, head-to-head, pixel-estimated pairs, encoder training, the discrete runner (synthetic data), the unit tests and the 3DIdent synthetic sanity test.
-\item Not run here: Shapes3D, PickCube and 3DIdent on the real data, DINOv2 and V-JEPA embeddings, and the full-size reruns (a GPU is advised for encoder training). The original checkpoints are not included, so retrained encoders will differ slightly.
+\item Not run on this machine: Shapes3D, PickCube and 3DIdent on the real data, DINOv2 and V-JEPA embeddings, and the full-size reruns (a GPU is advised for encoder training). The original checkpoints are not included, so retrained encoders will differ slightly.
 \end{itemize}
 
 \section*{Scores}
-Latent MCC; fraction of the ceiling (block $R^2$ divided by the whole-embedding $R^2$, variables with a ceiling below $0.10$ left out); leakage (best $R^2$ of a block on another variable). Results are single-seed where the report says so (V-JEPA 2.1 and pixel-estimated pairs). Scalability is by construction (one pass over second-moment matrices), not load-tested.
+Latent MCC; fraction of the ceiling (block $R^2$ divided by the whole-embedding $R^2$, variables with a ceiling below $0.10$ left out); leakage (best $R^2$ of a block on another variable). Results are single-seed where the report says so (V-JEPA 2.1 and pixel-estimated pairs). The included sweep goes up to 20 variables, on synthetic data only.
 \end{document}
