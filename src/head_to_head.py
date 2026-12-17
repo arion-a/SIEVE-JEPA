@@ -5,7 +5,7 @@ Per encoder (whitened 7-d embedding h; probe set of i.i.d. latents; full-h linea
   subspace arms (top-m_k eigenvectors, m_k = true width of factor k):
     matched_pairs (matched pairs sharing the factor) | regression_baseline (cross-fit polynomial regression on the factor values) | lagband (band holding the factor's pre-registered half-life) | random subspace
 Scores: MCC over the 7 coordinates (coordinate arms only); per factor, linear-probe R2 of the block / full-h ceiling ("frac", factors with ceiling < 0.10 skipped) and leakage (max R2 on other factors).
-python methods/head_to_head.py --ckpts encoders/checkpoints/homog/lejepa_plain_seed{0,1,2}_steps20000.pt --device cuda --out results/head_to_head.json"""
+python src/head_to_head.py --ckpts checkpoints/lejepa_plain_seed{0,1,2}_steps20000.pt --device cuda --out results/head_to_head.json"""
 import argparse, json, sys, time
 from pathlib import Path
 import numpy as np

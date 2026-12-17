@@ -4,7 +4,7 @@ Latents: K independent AR(1) factors.  Observation x = tanh(z Phi) in P pixels.
   footprint 'same'    : every factor acts on every pixel with its own random pattern  (dense Jacobians: no sparsity to exploit)
   speeds 'distinct'   : half-lives geometric over [2, 256] frames;   'equal': all 16 frames  (no time-scale diversity)
 Representation h = PCA-whitened x composed with a random rotation (an encoder's basis is arbitrary).  Score: latent MCC (one-to-one matching of |corr|), mean over seeds.
-python methods/footprint_vs_speed.py --out results/footprint_vs_speed.json"""
+python src/footprint_vs_speed.py --out results/footprint_vs_speed.json"""
 import argparse, json, sys, time
 from pathlib import Path
 import numpy as np

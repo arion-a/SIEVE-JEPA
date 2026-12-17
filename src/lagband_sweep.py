@@ -3,7 +3,7 @@ and whitened to K dimensions.  Total frames are fixed, so a longer clip T means 
   jd    : MCC after the rotation that jointly diagonalises the lag-difference matrices (needs no speeds)
   band  : 1-d block = top eigenvector of the octave band holding the factor's half-life (needs the speeds), scored by R2 of z_k on the block
   raw / random-rotation MCC are the controls.
-python methods/lagband_sweep.py --out results/lagband_sweep.json"""
+python src/lagband_sweep.py --out results/lagband_sweep.json"""
 import argparse, json, sys
 from pathlib import Path
 import numpy as np

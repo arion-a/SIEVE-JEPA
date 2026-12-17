@@ -4,7 +4,7 @@
 A factor with persistence acf_k(tau) contributes 2 Var_k (acf_k(lag_(i-1)) - acf_k(lag_i)) to Band_i, so it dominates the band holding its half-life.
 Block of factor k (width m_k known) = top-m_k eigenvectors of its PRE-REGISTERED band (first lag with expected latent acf < 0.5); all bands are scored and reported.
 Nulls: shuffled ladder (partner frames from another sequence), Haar-random subspace, variance (top-m eigenvectors of M_inf: what the largest-variance directions decode with no band information).  Probe: ridge, own R2 / ceiling (fraction), leakage = max R2 on other factors.
-python methods/ --encoder encoders/checkpoints/lejepa_seed0_steps20000.pt --setting base --sigma 0 --out results/v1"""
+python src/ --encoder checkpoints/lejepa_seed0_steps20000.pt --setting base --sigma 0 --out results/v1"""
 import argparse, json, sys
 from pathlib import Path
 import numpy as np
