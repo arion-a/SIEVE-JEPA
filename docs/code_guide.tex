@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,array,enumitem,xcolor,listings}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,rulecolor=\color{black!25},backgroundcolor=\color{black!3},xleftmargin=0.5em,xrightmargin=0.5em,aboveskip=0.7em,belowskip=0.5em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-\do\<\do\>}\makeatother\urlstyle{tt}
+\newcommand{\f}[1]{\path{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\title{Separating individual variables from learned representations\\[0.3em]\large Code guide}
+\author{}\date{}
+\begin{document}\maketitle\vspace{-2.2em}
+
+This folder holds the code behind the technical report. It contains two ways to split a frozen encoder's embedding into one block (or one coordinate) per variable, with no reconstruction and no retraining of the encoder.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.3cm}p{5.6cm}p{4.2cm}p{2.6cm}@{}}
+\toprule
+Method & Idea & Needs & Core file\\\midrule
+matched pairs & pairs of states that share one variable; the extra change when that variable is redrawn is its spectrum $S_k=V_{\mathrm{full}}-V_{\mathrm{frozen}(k)}$ & the ability to form matched pairs (known, supplied or estimated) & \f{src/matched_pairs_core.py}\\
+time scales & variables that change at different speeds are separated by jointly diagonalising lag-difference matrices & sequences in which the variables move at different speeds & \f{src/lagband.py}, \f{src/bandloss_eval.py}\\
+\bottomrule\end{tabular}\end{center}
+
+DSReg (dependency footprints) is vendored read-only in \f{third_party/} (MIT licence, see \f{third_party/SOURCE.md}) and is used as the comparison.
+
+\section*{Layout}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+\item \f{src/matched_pairs_core.py}: pair samplers, second moments, $S_k$, rank rules, noise floor (tests in \f{tests/test_matched_pairs_core.py}).
+\item Discrete benchmarks (Shapes3D, PickCube): \f{run_discrete.py}, \f{run_shapes3d.py}, \f{summarize.py}, \f{discrete_encoders.py}, \f{vjepa_encoder.py}, \f{compare_dsreg_pickcube.py}, \f{control_shuffle.py}.
+\item Moving-disc clips (continuous variables): simulators \f{clips_continuous.py}, \f{clips_dynamic.py}, \f{clips_hires.py}; encoders \f{clip_encoders.py}, \f{pretrained.py}, \f{train_clip_encoder.py}; \f{compare_dsreg_clips.py}, \f{counted_rank_clips.py}, \f{head_to_head.py}, \f{pixel_estimated_pairs.py} (pairs estimated from pixels).
+\item 3DIdent: \f{benchmark_3dident.py}.
+\item Time scales: \f{lagband.py}, \f{lagband_synthetic.py}, \f{lagband_sweep.py} (K sweep), \f{footprint_vs_speed.py} (DSReg against joint diagonalisation, $2\times2$).
+\item Comparison arms, not part of the two methods: \f{regression_baseline.py}, \f{perturbation_baseline.py}.
+\end{itemize}
+
+\section*{Setup}
+Python 3.10 or newer and Node (for the npm scripts). Install the Python packages with
+\begin{lstlisting}
+pip install numpy scipy torch scikit-learn pillow pytest
+\end{lstlisting}
+Run every command from the code folder. \f{paths.py} puts \f{src/} and \f{third_party/} on the path; checkpoints go to \f{checkpoints/}, results to \f{results/}.
+
+\section*{Run it}
+\begin{lstlisting}
+npm test                  # unit tests: matched-pairs core and time-scale lag bands (about 20 s)
+npm run reproduce:quick   # pipeline check, about 1 minute on CPU (not the reported numbers)
+npm run reproduce         # reruns the 2x2, the K sweep and the speed test on CPU and prints
+                          # them next to reference/ (about 1 hour)
+\end{lstlisting}
+Without Node the same commands are
+\begin{lstlisting}
+python -m pytest -q tests/test_matched_pairs_core.py tests/test_lagband.py
+python reproduce.py --quick
+python reproduce.py --only 2x2 sweep speed      # any subset of the three
+\end{lstlisting}
+
+\section*{The other experiments}
+These need trained encoders or data; every script has \f{--help}.
+\begin{lstlisting}
+python src/train_clip_encoder.py --kind lejepa --steps 20000
+python src/lagband.py --encoder checkpoints/<ckpt>.pt
+python src/head_to_head.py --ckpts checkpoints/<ckpt>.pt
+python src/counted_rank_clips.py --ckpts checkpoints/<ckpt>.pt
+python src/pixel_estimated_pairs.py --encoders <ckpt-stem>
+python src/run_discrete.py --data shapes3d --cache <dir> --out <dir> --encoders ae vae lejepa dino --seeds 0 1 2
+python src/run_discrete.py --data pickcube --cache <dir> --out <dir> --encoders ae vae lejepa dino --seeds 0 1 2
+python src/summarize.py <dir>
+python src/benchmark_3dident.py --root <3dident/test> --encoder dino_s
+\end{lstlisting}
+Data are not included: Shapes3D and PickCube arrays go in \f{--cache}; 3DIdent is read from \f{--root}.
+
+\section*{Status of each part (checked on a CPU machine)}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+\item Run end to end at small settings with the expected pattern: the $2\times2$, the K sweep, the speed test, the lag-band read-out, counted widths, head-to-head, pixel-estimated pairs, encoder training, the discrete runner (synthetic data), the unit tests and the 3DIdent synthetic sanity test.
+\item Not run here: Shapes3D, PickCube and 3DIdent on the real data, DINOv2 and V-JEPA embeddings, and the full-size reruns (a GPU is advised for encoder training). The original checkpoints are not included, so retrained encoders will differ slightly.
+\end{itemize}
+
+\section*{Scores}
+Latent MCC; fraction of the ceiling (block $R^2$ divided by the whole-embedding $R^2$, variables with a ceiling below $0.10$ left out); leakage (best $R^2$ of a block on another variable). Results are single-seed where the report says so (V-JEPA 2.1 and pixel-estimated pairs). Scalability is by construction (one pass over second-moment matrices), not load-tested.
+\end{document}
