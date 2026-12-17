@@ -1,0 +1,10 @@
+{
+  "name": "sievejepa-code",
+  "private": true,
+  "description": "Separating individual variables from learned representations: code for the technical report",
+  "scripts": {
+    "test": "python -m pytest -q tests/test_matched_pairs_core.py tests/test_lagband.py",
+    "reproduce": "python reproduce.py",
+    "reproduce:quick": "python reproduce.py --quick"
+  }
+}
