@@ -9,8 +9,7 @@ Code for the technical report. Two ways to split a frozen encoder's embedding in
 
 DSReg (dependency footprints) is vendored read-only in `third_party/` (MIT, see `third_party/SOURCE.md`) and used as the comparison.
 
-To run the checks in the browser without installing anything, open `notebooks/reproduce_colab.ipynb` in Google Colab .
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arion-a/SIEVE-JEPA/blob/main/notebooks/reproduce_colab.ipynb)
+You can run the CPU checks in Colab without installing anything: [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arion-a/SIEVE-JEPA/blob/main/notebooks/reproduce_colab.ipynb)
 
 ## Layout
 - `src/matched_pairs_core.py` pure functions: pair samplers, second moments, `S_k`, rank rules, noise floor. Tests in `tests/test_matched_pairs_core.py`.
@@ -23,7 +22,8 @@ To run the checks in the browser without installing anything, open `notebooks/re
 ## Setup
 Python 3.10+, `pip install -r requirements.txt`. Run every command from this folder. Scripts import `paths.py`, which puts `src/` and `third_party/` on the path; checkpoints go to `checkpoints/`, results to `results/`.
 
-## Run it (npm scripts wrap the Python commands; Python 3.10+ and Node are all that is needed)
+## Running it
+The npm scripts just wrap the Python commands, so you need Python 3.10+ and Node.
 ```
 npm test                    # unit tests: matched-pairs core, time-scale lag bands (about 20 s)
 npm run reproduce:quick     # pipeline check, about 1 minute on CPU (not the reported numbers)
@@ -31,7 +31,9 @@ npm run reproduce           # reruns the 2x2, the K sweep and the speed test on 
 ```
 Without Node: `python -m pytest -q tests/test_matched_pairs_core.py tests/test_lagband.py`, `python reproduce.py --quick`, `python reproduce.py [--only 2x2 sweep speed]`.
 
-## The other experiments (need trained encoders and/or data; run each script with `--help`)
+## The other experiments
+These need trained encoders or data. Every script has `--help`.
+
 ```
 python src/train_clip_encoder.py --kind lejepa --steps 20000            # trains a clip encoder into checkpoints/
 python src/lagband.py --encoder checkpoints/<ckpt>.pt                   # lag-band read-out
@@ -43,13 +45,14 @@ python src/run_discrete.py --data pickcube --cache <dir> --out <dir> --encoders 
 python src/summarize.py <dir>                                           # tables from the discrete runs
 python src/benchmark_3dident.py --root <3dident/test> --encoder dino_s
 ```
-## Status of each part (checked on a CPU machine)
-- Run end to end at small settings and giving the expected pattern: 2x2, K sweep, speed test, lag-band read-out, counted widths, head-to-head, pixel-estimated pairs, encoder training, discrete runner (synthetic data), unit tests, 3DIdent synthetic sanity test.
-- Not run here: Shapes3D, PickCube and 3DIdent on the real data, DINOv2/V-JEPA embeddings, and the full-size reruns (GPU advised for encoder training). The original checkpoints are not included, so retrained encoders will differ slightly.
+
+## What has been run (on a CPU machine)
+- Run end to end at small settings, with the expected pattern: 2x2, K sweep, speed test, lag-band read-out, counted widths, head-to-head, pixel-estimated pairs, encoder training, discrete runner (synthetic data), unit tests, 3DIdent synthetic sanity test.
+- Not run on this machine: Shapes3D, PickCube and 3DIdent on the real data, DINOv2/V-JEPA embeddings, and the full-size reruns (a GPU helps for encoder training). The original checkpoints are not included, so retrained encoders will differ slightly.
 
 Data are not included: Shapes3D and PickCube arrays go in `--cache`; 3DIdent is read from `--root`.
 
 ## Notes
 - Scores: latent MCC; fraction of the ceiling (block R^2 over the whole-embedding R^2, variables with ceiling < 0.10 left out); leakage (best R^2 of a block on another variable).
-- Results in the report are single-seed where the report says so (V-JEPA 2.1, pixel-estimated pairs). Scalability is by construction (one pass over second-moment matrices), not load-tested.
+- Results in the report are single-seed where the report says so (V-JEPA 2.1, pixel-estimated pairs). The included sweep goes up to 20 variables, on synthetic data only.
 - `regression_baseline.py` and `perturbation_baseline.py` are comparison arms, not part of the two methods.
