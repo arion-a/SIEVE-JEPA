@@ -1,10 +1,10 @@
-"""Scores trained encoders (methods/bandloss.py checkpoints, or any lejepa checkpoint) on held-out sequences of one speed setting.
+"""Scores trained encoders (bandloss checkpoints, or any lejepa checkpoint) on held-out sequences of one speed setting.
 Per encoder:  dense R2 of the latents from h (information kept) | latent MCC raw (coordinates as trained) | latent MCC after the best POST-HOC rotation
 (joint diagonalisation of the lag-difference matrices, chosen WITHOUT latents: this is the strong classical readout the training signals must beat)
-| lag-band readout (fraction of ceiling, leakage, nulls) from methods/lagband.py.
+| lag-band readout (fraction of ceiling, leakage, nulls) from lagband.py.
 Pilot gate (fixed before running): a trained variant counts as an improvement over the control only if its MCC after the same post-hoc rotation beats the
 control's by >= 0.10, or its dense R2 beats the control's by >= 0.10.
-python methods/bandloss_eval.py --ckpts encoders/checkpoints/lejepa_seed0_steps20000.pt encoders/checkpoints/bandloss/*.pt --setting base"""
+python src/bandloss_eval.py --ckpts checkpoints/lejepa_seed0_steps20000.pt checkpoints/*.pt --setting base"""
 import argparse, json, sys
 from argparse import Namespace
 from pathlib import Path

@@ -1,5 +1,5 @@
 """sieve_matched_pairs on the moving-disc LeJEPA encoders with the block width (a) supplied (true widths 2,2,1,1,1) and (b) counted from the spectrum (mirror rule).  Same pairs, same scoring as head_to_head.py.
-python methods/counted_rank_clips.py --ckpts encoders/checkpoints/lejepa_seed0_steps20000.pt encoders/checkpoints/homog/lejepa_plain_seed{0,1,2}_steps20000.pt --out results/counted_rank_clips.json"""
+python src/counted_rank_clips.py --ckpts checkpoints/lejepa_seed0_steps20000.pt checkpoints/lejepa_plain_seed{0,1,2}_steps20000.pt --out results/counted_rank_clips.json"""
 import argparse, json, sys
 from pathlib import Path
 import numpy as np

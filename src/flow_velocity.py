@@ -1,7 +1,7 @@
 """Rate-of-change object at the pixel level (pixel-estimated pairs).  Brightness constancy  I_t + v . grad I = 0  solved per clip by least squares over all pixels,
 frames and channels (global Lucas-Kanade):   (sum grad I grad I^T) v = - sum grad I I_t.   Optional Gaussian pre-blur widens the range of motions the linearisation tolerates.
 Tested against the true velocity latents: R^2 of a linear map v_hat -> true per-frame velocity (px / frame).
-python methods/flow_velocity.py [--n 4000] [--device cuda]"""
+python src/flow_velocity.py [--n 4000] [--device cuda]"""
 import argparse, json
 import sys as _s; from pathlib import Path as _P; _s.path.insert(0, str(_P(__file__).resolve().parents[1])); import paths  # noqa: E402,F401
 import numpy as np

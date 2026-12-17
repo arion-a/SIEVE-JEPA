@@ -2,8 +2,8 @@
 Factors (blocks), angles entered as (cos, sin): position (x, y, z: 3 coords), rotation (3 angles: 6), spotlight position (angle: 2), spotlight hue (2), object hue (2), background hue (2).
 What can and cannot be run on a FIXED image set (no renderer): regression baseline (regression on the recorded factor values) and approximate matched-pair matched pairs (nearest neighbours in z_k, the rest free) can; perturbation baseline, the total-effect operator
 T_k and the Loewner chain need to move one factor with the others held fixed, which needs the Blender renderer, so they are NOT run here.
-Pre-registered hyperparameters of regression baseline are reused unchanged (degree 6, lam 1e-3, two-fold cross-fit).
-python methods/benchmark_3dident.py --root /workspace/3dident/test --encoder dino_s|resnet18 [--n 20000] [--seeds 0 1 2]"""
+The regression baseline hyperparameters are reused unchanged (degree 6, lam 1e-3, two-fold cross-fit).
+python src/benchmark_3dident.py --root /workspace/3dident/test --encoder dino_s|resnet18 [--n 20000] [--seeds 0 1 2]"""
 import argparse, json
 import sys as _s; from pathlib import Path as _P; _s.path.insert(0, str(_P(__file__).resolve().parents[1])); import paths  # noqa: E402,F401
 import numpy as np
