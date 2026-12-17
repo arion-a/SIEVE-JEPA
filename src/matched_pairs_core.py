@@ -1,6 +1,6 @@
 """matched pairs (leave-one-out / frozen-factor contrast) - pure functions only.  No I/O, no globals, no argument parsing.
 
-Definitions (solution sec. 1, Thm 5).  h = encoder output, D = h_a - h_b, V(pair design) = E[D D^T].
+Definitions: h = encoder output, D = h_a - h_b, V(pair design) = E[D D^T].
   V_full   : a, b drawn independently (all factors redrawn).
   V_frz[k] : a, b agree on factor k, everything else redrawn independently.
   S_k = V_full - V_frz[k] = 2 Cov(E[h | z_k])        (exact, no assumption on interactions or nuisance)
@@ -17,7 +17,7 @@ def eig_desc(S):
 
 
 def mirror_rank(w):
-    """#{eigenvalues > |smallest eigenvalue|}.  Heuristic (solution sec 5.4 H1): noise bulk is ~symmetric about 0."""
+    """#{eigenvalues > |smallest eigenvalue|}.  Heuristic: noise bulk is ~symmetric about 0."""
     return int((w > abs(w[-1])).sum())
 
 
@@ -35,7 +35,7 @@ def nonzero_rank(w, rel_tol=1e-9):
     return int((w > rel_tol * w[0]).sum())
 
 
-# ---------- noise floor (solution Lemma 2, range contract ||D||^2 <= R2) ----------
+# ---------- noise floor (range contract ||D||^2 <= R2) ----------
 def moment_norm_upper_bound(norm_M, n, R2, ell):
     """Solve ||V|| <= ||M|| + a sqrt(||V||) + c  for ||V|| (self-bounding form of the Bernstein bound)."""
     a = np.sqrt(2.0 * R2 * ell / n)

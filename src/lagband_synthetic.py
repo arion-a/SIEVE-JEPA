@@ -1,6 +1,6 @@
 """Does the lag-band method separate factors when the embedding is a known function of the latents?  h = whiten((1-a) z A + a tanh(z B) C), a = nonlinearity strength.
 a = 0: linear mixing by a random matrix (the method must recover the blocks exactly, else the code is wrong); a -> 1: increasingly nonlinear mixing, the regime of a frozen pretrained encoder.
-python methods/lagband_synthetic.py --out results/multiseed/lagband_synthetic.json"""
+python src/lagband_synthetic.py --out results/multiseed/lagband_synthetic.json"""
 import argparse, json, sys
 from pathlib import Path
 import numpy as np

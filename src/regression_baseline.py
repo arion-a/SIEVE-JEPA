@@ -4,7 +4,7 @@ basis of factor k's recorded coordinates, cross-fitted on two disjoint halves (n
     S_hat_k = 2 sym Cov(g1(z_k), g2(z_k)).      Needs recorded continuous factor values and independent factors; i.i.d. samples, nothing paired.
 Basis size (total degree) is fixed in advance and sets the maximum rank.  Null: permute z_k.  Same encoders, probes, controls and matched pairs arm as perturbation_baseline.py.
 --encoder: a checkpoint (*.pt, 7-d CNN pilot) or a frozen pretrained name (dino_s | dino_b | vjepa), loaded exactly as in the lag-band runs.
-python regression_baseline.py --encoder ../continuous_latent_pair_matching/encoders/checkpoints/lejepa_seed0_steps20000.pt"""
+python regression_baseline.py --encoder checkpoints/lejepa_seed0_steps20000.pt"""
 import argparse, json, sys
 from itertools import product
 from pathlib import Path

@@ -4,7 +4,7 @@ matched pairs isolates factor k with pairs that SHARE its value; here the factor
 Needs: the ability to nudge one factor with the rest fixed (the clip renderer), independent factors, a smooth encoder.  Does not need exact matches,
 distinct footprints, or a linear encoder.  Width rule (fixed in advance): split-half.  G_k is positive semidefinite, so the mirror rule does not apply;
 G1, G2 are estimated on independent halves of the base states and r_hat = #{eigenvalues of G_k > max(||G1 - G2||_op, 1e-6 * lambda_1)}.
-python methods/ --encoder encoders/checkpoints/lejepa_seed0.pt --out results/perturbation_baseline"""
+python src/ --encoder checkpoints/lejepa_seed0.pt --out results/perturbation_baseline"""
 import argparse, json, sys
 from pathlib import Path
 import numpy as np
